@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- KAILAS Sun-Totem Emblem (Traced faithfully from official flagship signage) -->
+  <!-- Bold open C-shaped solar ring (opening right at ~2:30-3:30) -->
+  <path
+    d="M 80.5 47.5 A 22.5 22.5 0 1 0 80.5 72.5 L 70.5 66.2 A 11.2 11.2 0 1 1 70.5 53.8 Z"
+    fill="#FFFFFF"
+  />
+  <!-- 7 Faceted Radiating Solar Rays around the perimeter -->
+  <!-- 12 o'clock top ray -->
+  <polygon points="56.5,11 64.5,11 63.2,32.5 57.8,32.5" fill="#FFFFFF" />
+  <!-- 1:30 upper-right ray -->
+  <polygon points="88.5,21 95.5,26.5 79.5,42.5 74.5,38.5" fill="#FFFFFF" />
+  <!-- 4:00 lower-right ray -->
+  <polygon points="99,73 94.5,81 78.5,72 82,66" fill="#FFFFFF" />
+  <!-- 5:30 bottom-right ray -->
+  <polygon points="79.5,103.5 71.5,107.5 64.5,87.5 70.5,85" fill="#FFFFFF" />
+  <!-- 7:00 bottom-left ray -->
+  <polygon points="45.5,106.5 38,102 47.5,84.5 53,87.5" fill="#FFFFFF" />
+  <!-- 9:00 left ray -->
+  <polygon points="15.5,73.5 14.5,64.5 34.5,62 35.5,68.5" fill="#FFFFFF" />
+  <!-- 10:30 upper-left ray -->
+  <polygon points="27.5,26.5 35.5,21.5 46,38.5 40.5,42.5" fill="#FFFFFF" />
+</svg>

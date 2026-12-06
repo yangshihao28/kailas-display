@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="./brand/kailas-emblem-white.svg" />
+    <title>KAILAS · 凯乐石门店陈列调研与思考</title>
+    <meta name="description" content="凯乐石门店陈列调研与三维空间复盘交互展示" />
+    <meta name="theme-color" content="#05070b" />
+    <link rel="preload" as="image" href="./brand/kailas-emblem-white.svg" />
+    <link rel="preload" as="image" href="./brand/kailas-logo-white.png" />
+    <script type="module" crossorigin src="./assets/index-DqLvbXVv.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-C2frHgjV.js">
+    <link rel="stylesheet" crossorigin href="./assets/style-jPyshT3g.css">
+  </head>
+  <body>
+    <!-- Minimal Preloader -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader-lockup">
+        <img src="./brand/kailas-emblem-white.svg" alt="" class="preloader-emblem" />
+        <img src="./brand/kailas-logo-white.png" alt="KAILAS" class="preloader-logo" />
+      </div>
+      <div class="preloader-bar"><div id="preloader-fill" class="preloader-fill"></div></div>
+      <span id="preloader-pct" class="preloader-pct">00%</span>
+    </div>
+
+    <!-- Full-Bleed Three.js Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Clean Minimal Top HUD -->
+    <header class="top-hud">
+      <button type="button" class="brand-home" data-jump-act="brand" data-magnetic="0.18" data-cursor="TOP">
+        <img src="./brand/kailas-emblem-white.svg" alt="" class="hud-emblem" />
+        <img src="./brand/kailas-logo-white.png" alt="KAILAS" class="hud-logo" />
+        <span id="hud-act-code" class="hud-act-code">陈列思考提案</span>
+      </button>
+    </header>
+
+    <nav class="act-rail" aria-label="提案章节">
+      <div class="rail-line"><div id="rail-progress" class="rail-progress"></div></div>
+      <button type="button" class="rail-node is-active" data-jump-act="brand" aria-label="陈列思考提案" title="陈列思考提案"></button>
+      <button type="button" class="rail-node" data-jump-act="walk-entrance" aria-label="01 宏观入口" title="01 宏观入口"></button>
+      <button type="button" class="rail-node" data-jump-act="walk-griplab" aria-label="02 GRIP LAB" title="02 GRIP LAB"></button>
+      <button type="button" class="rail-node" data-jump-act="walk-gear" aria-label="03 装备展示" title="03 装备展示"></button>
+      <button type="button" class="rail-node" data-jump-act="walk-middp" aria-label="04 中场 DP" title="04 中场 DP"></button>
+      <button type="button" class="rail-node" data-jump-act="walk-rear" aria-label="05 后场" title="05 后场"></button>
+      <button type="button" class="rail-node rail-reading" data-jump-act="what-why" aria-label="做什么 · 为什么" title="做什么 · 为什么"></button>
+      <button type="button" class="rail-node" data-jump-act="topdown" aria-label="样本店平面分析" title="样本店平面分析"></button>
+      <button type="button" class="rail-node rail-reading" data-jump-act="how-flow" aria-label="怎么做 · 动线与分区" title="怎么做 · 动线与分区"></button>
+      <button type="button" class="rail-node" data-jump-act="zones" aria-label="前中后三片区" title="前中后三片区"></button>
+      <button type="button" class="rail-node" data-jump-act="compare" aria-label="怎么做 · 前场对比" title="怎么做 · 前场对比"></button>
+      <button type="button" class="rail-node" data-jump-act="dp" aria-label="关键 DP 点位" title="关键 DP 点位"></button>
+      <button type="button" class="rail-node rail-reading" data-jump-act="dp-review" aria-label="怎么做 · DP 引导" title="怎么做 · DP 引导"></button>
+      <button type="button" class="rail-node rail-reading" data-jump-act="closing" aria-label="我能参与什么" title="我能参与什么"></button>
+      <button type="button" class="rail-node" data-jump-act="kailash" aria-label="冈仁波齐" title="冈仁波齐"></button>
+    </nav>
+
+    <div id="scroll-track" aria-hidden="true"></div>
+
+    <main id="stage-overlay" class="stage-overlay">
+      <!-- 01. HERO: DIRECTLY ANSWERS THE ASSIGNMENT PROMPT -->
+      <section class="act-layer act-brand" data-act="brand">
+        <div class="brand-center">
+          <div class="hero-brand-lockup">
+            <img src="./brand/kailas-emblem-white.svg" alt="" class="hero-brand-emblem" />
+            <img src="./brand/kailas-logo-white.png" alt="KAILAS" class="hero-brand-logo" />
+          </div>
+          <h1 class="study-title" tabindex="-1">凯乐石门店陈列调研与思考</h1>
+          <p class="study-intro">做了一次实地探店与空间复盘，围绕当下值得做什么、为什么做、怎么做以及我能参与哪一部分，整理了这份初步想法。</p>
+        </div>
+        <div class="scroll-prompt">
+          <span class="scroll-bar-anim"></span>
+          <span>向下滚动</span>
+        </div>
+      </section>
+
+      <!-- 02–06. FIVE SEGMENTED WALKTHROUGH STOPS (BEFORE ANY READING CARD) -->
+      <section class="act-layer act-walk" data-act="walk-entrance">
+        <div class="space-top-badge">
+          <h2 class="stage-mini-title" tabindex="-1">01 宏观入口 · 三处无门开放门头</h2>
+        </div>
+      </section>
+
+      <section class="act-layer act-walk" data-act="walk-griplab">
+        <div class="space-top-badge">
+          <h2 class="stage-mini-title" tabindex="-1">02 前场 · GRIP LAB 与 X 形中岛</h2>
+        </div>
+      </section>
+
+      <section class="act-layer act-walk" data-act="walk-gear">
+        <div class="space-top-badge">
+          <h2 class="stage-mini-title" tabindex="-1">03 中场前段 · 获奖展柜与攀登器械墙</h2>
+        </div>
+      </section>
+
+      <section class="act-layer act-walk" data-act="walk-middp">
+        <div class="space-top-badge">
+          <h2 class="stage-mini-title" tabindex="-1">04 中场核心 · 万化之蓝与 MONT X</h2>
+        </div>
+      </section>
+
+      <section class="act-layer act-walk" data-act="walk-rear">
+        <div class="space-top-badge">
+          <h2 class="stage-mini-title" tabindex="-1">05 后场 · 暖木常规区与服务吧台</h2>
+        </div>
+      </section>
+
+      <!-- UNIFIED PERSISTENT WALKTHROUGH PROGRESS DOCK (100% SYNCED ACROSS ALL 5 STOPS) -->
+      <div id="walkthrough-dock" class="walkthrough-dock" aria-hidden="true">
+        <div class="swipe-dock walkthrough-dock-card">
+          <p id="walkthrough-note" class="scene-note">实地探店空间复盘：左侧 FUGA、中口与斜切口 KAILAS 全部无门开放。</p>
+          <div class="walk-steps" role="group" aria-label="门店漫游分段点位">
+            <button type="button" class="walk-step-btn is-active" data-walk-stop="walk-entrance" aria-pressed="true">01 宏观入口</button>
+            <button type="button" class="walk-step-btn" data-walk-stop="walk-griplab" aria-pressed="false">02 GRIP LAB</button>
+            <button type="button" class="walk-step-btn" data-walk-stop="walk-gear" aria-pressed="false">03 装备展示</button>
+            <button type="button" class="walk-step-btn" data-walk-stop="walk-middp" aria-pressed="false">04 中场 DP</button>
+            <button type="button" class="walk-step-btn" data-walk-stop="walk-rear" aria-pressed="false">05 后场</button>
+          </div>
+          <div class="walk-scrubber-row">
+            <input
+              type="range"
+              id="walkthrough-range"
+              class="glacial-slider walk-slider"
+              min="0"
+              max="100"
+              step="0.5"
+              value="0"
+              aria-label="门店漫游进度条：从宏观入口步入 GRIP LAB、装备展示、中场 DP 与后场"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 04. Q1 & Q2: WHAT IS MOST WORTH DOING & WHY -->
+      <section class="act-layer act-reading" data-act="what-why" aria-labelledby="what-why-heading">
+        <article class="reading-sheet" data-lenis-prevent>
+          <header class="reading-heading">
+            <p class="micro-kicker">01 · 最值得做什么 &amp; 为什么做</p>
+            <h2 id="what-why-heading" tabindex="-1">在保留专业装置的前提下，<br />把逛店与试穿的路径理顺</h2>
+          </header>
+          <dl class="reading-steps">
+            <div>
+              <dt>最值得做什么</dt>
+              <dd>在保留凯乐石现有装置辨识度的基础上，把进店视线、前后场过渡和试穿提示理得更顺一些，让普通顾客也能较快看懂装备区别，自然走到试穿区。</dd>
+            </div>
+            <div>
+              <dt>为什么做</dt>
+              <dd>实地看店时能明显感受到凯乐石的专业氛围很强（鞋墙、攀登器械墙和核心装置都很抓眼），但信息密度偏高，遇到空间转折或道具遮挡时，我自己第一次逛也会在前场停顿，不太确定常规款和试穿区该往哪走。</dd>
+            </div>
+          </dl>
+          <details class="research-reference reading-source" open>
+            <summary>查看调研样本店平面图（白底黑字）与实拍</summary>
+            <div class="photo-strip">
+              <a class="photo-card is-plan" href="./research/grand-gateway/cad-floorplan.png" target="_blank" rel="noopener noreferrer">
+                <img src="./research/grand-gateway/cad-floorplan.png" loading="lazy" alt="调研样本门店白底黑字平面示意图" />
+                <span>样本店平面图（点击放大）</span>
+              </a>
+              <a class="photo-card" href="./research/grand-gateway/facade-main.jpg" target="_blank" rel="noopener noreferrer">
+                <img src="./research/grand-gateway/facade-main.jpg" loading="lazy" alt="门头实拍：三处无门开放入口" />
+                <span>门头实拍 · 三处开放口</span>
+              </a>
+              <a class="photo-card" href="./research/grand-gateway/front-griplab.jpg" target="_blank" rel="noopener noreferrer">
+                <img src="./research/grand-gateway/front-griplab.jpg" loading="lazy" alt="前场实拍：GRIP LAB 与 X 形中岛" />
+                <span>前场 · GRIP LAB 与中岛</span>
+              </a>
+              <a class="photo-card" href="./research/grand-gateway/mid-corridor.jpg" target="_blank" rel="noopener noreferrer">
+                <img src="./research/grand-gateway/mid-corridor.jpg" loading="lazy" alt="中场实拍：获奖展柜与攀登器械墙" />
+                <span>中场 · 器械墙与长廊</span>
+              </a>
+              <a class="photo-card" href="./research/grand-gateway/rear-counter.jpg" target="_blank" rel="noopener noreferrer">
+                <img src="./research/grand-gateway/rear-counter.jpg" loading="lazy" alt="后场实拍：暖木地板与服务吧台" />
+                <span>后场 · 暖木区与服务台</span>
+              </a>
+            </div>
+          </details>
+          <button class="reading-next" type="button" data-jump-act="topdown">查看样本店平面推演 <span aria-hidden="true">↓</span></button>
+        </article>
+      </section>
+
+      <!-- 05. TOP-DOWN C-SHAPE PLAN ANALYSIS -->
+      <section class="act-layer act-topdown" data-act="topdown">
+        <div class="space-top-badge">
+          <h2 id="topdown-title" class="stage-mini-title" tabindex="-1">逛店动线</h2>
+        </div>
+
+        <div class="swipe-dock">
+          <p id="topdown-note" class="scene-note">三处开放入口汇入前场，经右侧中场长廊进入后场暖木区。</p>
+          <div class="mode-pills" role="group" aria-label="俯视分析图层">
+            <button type="button" class="mode-pill is-active" data-topdown-mode="flow" aria-pressed="true">逛店动线</button>
+            <button type="button" class="mode-pill" data-topdown-mode="zoning" aria-pressed="false">前中后三区</button>
+            <button type="button" class="mode-pill" data-topdown-mode="sightline" aria-pressed="false">入口视线</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. Q3 PART 1: HOW — ZONING & FLOW -->
+      <section class="act-layer act-reading" data-act="how-flow" aria-labelledby="how-flow-heading">
+        <article class="reading-sheet" data-lenis-prevent>
+          <header class="reading-heading">
+            <p class="micro-kicker">02 · 怎么做（空间与动线）</p>
+            <h2 id="how-flow-heading" tabindex="-1">顺着前、中、后三区节奏，<br />把拐点视线接上</h2>
+          </header>
+          <div class="zone-review-cards">
+            <div class="zone-card">
+              <a href="./research/grand-gateway/front-griplab.jpg" target="_blank" rel="noopener noreferrer">
+                <img src="./research/grand-gateway/front-griplab.jpg" loading="lazy" alt="前场实拍" />
+              </a>
+              <span class="zone-card-tag">前场 · 建立认知</span>
+              <h3>高端登山鞋与对应 DP</h3>
+              <p>保留 GRIP LAB 聚焦感，尝试把整条 X 形中岛拆为两座独立鞋底展示台，让出直看鞋墙并转向中场的通道。</p>
+            </div>
+            <div class="zone-card">
+              <a href="./research/grand-gateway/mid-glacier.jpg" target="_blank" rel="noopener noreferrer">
+                <img src="./research/grand-gateway/mid-glacier.jpg" loading="lazy" alt="中场实拍" />
+              </a>
+              <span class="zone-card-tag">中场 · 建立信任</span>
+              <h3>攀登器械与顶尖雪服 / 硬壳</h3>
+              <p>借助获奖展柜、30kN 器械墙、万化之蓝与 MONT X / BM45 传递专业度，并顺着走廊尽头的后场岩拱 DP 往暖木区带流。</p>
+            </div>
+            <div class="zone-card">
+              <a href="./research/grand-gateway/rear-apparel.jpg" target="_blank" rel="noopener noreferrer">
+                <img src="./research/grand-gateway/rear-apparel.jpg" loading="lazy" alt="后场实拍" />
+              </a>
+              <span class="zone-card-tag">后场 · 承接试穿</span>
+              <h3>普通徒步鞋、常规冲锋衣与服务台</h3>
+              <p>利用暗石转暖木的放松氛围，以常规冲锋衣、普通徒步鞋、沙发与服务吧台承接停留和试穿。</p>
+            </div>
+          </div>
+          <button class="reading-next" type="button" data-jump-act="zones">查看三片区三维视角 <span aria-hidden="true">↓</span></button>
+        </article>
+      </section>
+
+      <!-- 07. 3-ZONE INTERIOR TOUR -->
+      <section class="act-layer act-zones" data-act="zones">
+        <div class="space-top-badge">
+          <h2 id="zone-title" class="stage-mini-title" tabindex="-1">前场 · 高端登山鞋与 DP</h2>
+        </div>
+
+        <div class="swipe-dock">
+          <p id="zone-note" class="scene-note">FUGA 开放入口正对 GRIP LAB 鞋墙与 X 形试样台，左侧深区为前场1越野服与网格配件。</p>
+          <div class="mode-pills three-pills" role="group" aria-label="切换前中后三片区">
+            <button type="button" class="mode-pill is-active" data-zone-idx="0" aria-pressed="true">前场</button>
+            <button type="button" class="mode-pill" data-zone-idx="1" aria-pressed="false">中场</button>
+            <button type="button" class="mode-pill" data-zone-idx="2" aria-pressed="false">后场</button>
+          </div>
+          <button type="button" class="scene-link" id="zone-compare" data-jump-act="compare" data-start-comparison>看前场摆位对比 <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <!-- 08. Q3 PART 2: SAME-CAMERA FRONT COMPARISON -->
+      <section class="act-layer act-compare" data-act="compare">
+        <div class="space-top-badge">
+          <h2 id="compare-title" class="stage-mini-title" tabindex="-1">现状：整条 X 形中岛 + 左侧袜架，截断中轴动线</h2>
+        </div>
+
+        <div class="swipe-dock">
+          <p id="compare-note" class="scene-note">现状中岛承担外底展示与进店引导，但一整条横置在 GRIP LAB 正中且左侧中岛下方塞入袜架，视觉显杂并截断直达鞋墙与转入中场的通廊。</p>
+          <div class="mode-pills compare-pills" role="group" aria-label="比较前场中岛摆位">
+            <button type="button" class="mode-pill is-active" data-compare-variant="baseline" aria-pressed="true">现状：整条中岛 + 袜架</button>
+            <button type="button" class="mode-pill" data-compare-variant="proposal" aria-pressed="false">建议：双独立鞋底中岛</button>
+          </div>
+          <div class="scene-link-row">
+            <p class="compare-legend">FUGA 入口 → 中轴通廊 → GRIP LAB / 中场</p>
+            <button type="button" class="scene-link" data-jump-act="dp" data-inspect-shoe>查看前中后 DP 点位 <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. Q3 PART 3: KEY DP SPOTS (FRONT / MIDDLE / REAR) -->
+      <section class="act-layer act-dp" data-act="dp">
+        <div class="space-top-badge">
+          <h2 id="dp-title" class="stage-mini-title" tabindex="-1">前场 DP · FUGA 外底引导中岛</h2>
+        </div>
+
+        <div class="swipe-dock">
+          <p id="dp-view-note" class="scene-note">紧邻 GRIP LAB 与山脊鞋架：保留外底抓地展示，建议拆为两座独立中岛并将袜品移至侧翼，打开通往鞋墙与中场的动线。</p>
+          <div class="mode-pills dp-pills three-dp-pills" role="group" aria-label="切换关键 DP 点位">
+            <button type="button" class="mode-pill is-active" data-dp-product="product-a" aria-pressed="true">前场 · FUGA 中岛</button>
+            <button type="button" class="mode-pill" data-dp-product="product-b" aria-pressed="false">中场 · 万化之蓝</button>
+            <button type="button" class="mode-pill" data-dp-product="product-rear-dp" aria-pressed="false">后场 · 岩拱羽绒 DP</button>
+          </div>
+          <button type="button" class="scene-link" data-jump-act="compare">回到双中岛对比 <span aria-hidden="true">↖</span></button>
+        </div>
+      </section>
+
+      <!-- 10. Q3 SUMMARY: DP GUIDANCE -->
+      <section class="act-layer act-reading" data-act="dp-review" aria-labelledby="dp-review-heading">
+        <article class="reading-sheet" data-lenis-prevent>
+          <header class="reading-heading">
+            <p class="micro-kicker">03 · 怎么做（关键 DP 与道具引导）</p>
+            <h2 id="dp-review-heading" tabindex="-1">保留外底展示与核心装置，<br />把动线和提示做得更顺手</h2>
+          </header>
+          <dl class="reading-steps reading-grid">
+            <div>
+              <dt>前场 · 改为两座独立鞋底中岛</dt>
+              <dd>X 形中岛原本是用来展示外底抓地、引导顾客进店的，但一整条横在中间容易挡住后面的鞋墙，左侧中岛下面塞袜子也显得有些杂。我的想法是把袜子挪到侧翼配件区，把长台拆成两座独立鞋底中岛，既留住引导，又能把中间动线打开。</dd>
+            </div>
+            <div>
+              <dt>中后场 · 冰晶装置衔接后场岩拱 DP</dt>
+              <dd>中场万化之蓝与 MONT X 负责把专业感立住，如果顺着走廊尽头正对的后场岩拱羽绒 DP，补上简明的场景分层和日常款指引，普通顾客往暖木后场试穿的意愿会更自然。</dd>
+            </div>
+          </dl>
+          <div class="photo-strip photo-strip-two">
+            <a class="photo-card" href="./research/grand-gateway/mid-climbing.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./research/grand-gateway/mid-climbing.jpg" loading="lazy" alt="实拍：CLIMBING GEAR 攀登器械墙" />
+              <span>实拍 · CLIMBING GEAR 器械墙</span>
+            </a>
+            <a class="photo-card" href="./research/grand-gateway/mid-montx.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./research/grand-gateway/mid-montx.jpg" loading="lazy" alt="实拍：MONT X 全天候硬壳冲锋衣墙" />
+              <span>实拍 · MONT X 硬壳主墙</span>
+            </a>
+          </div>
+          <button class="reading-next" type="button" data-jump-act="closing">查看我能参与哪一部分 <span aria-hidden="true">↓</span></button>
+        </article>
+      </section>
+
+      <!-- 11. Q4: WHERE CAN I CONTRIBUTE (HUMBLE, GENUINE CANDIDATE VOICE OVER MOUNT KAILASH) -->
+      <section class="act-layer act-reading act-delivery" data-act="closing" aria-labelledby="delivery-heading">
+        <img class="delivery-bg-img" src="./brand/mount-kailash-gpt.jpg" alt="" aria-hidden="true" />
+        <div class="delivery-scrim" aria-hidden="true"></div>
+        <article class="reading-sheet delivery-sheet" data-lenis-prevent>
+          <header class="reading-heading delivery-heading">
+            <p class="micro-kicker">04 · 我能参与哪一部分 · 个人想法与学习方向</p>
+            <h2 id="delivery-heading" tabindex="-1">从基础调研与三维预演做起，<br />跟着团队把陈列细节慢慢磨扎实</h2>
+            <p class="delivery-lead">目前我对品牌体系和一线门店运营的了解还比较浅，很多想法停留在单店观察阶段。下面是我现阶段能先帮上忙的部分，也是接下来最想在实战里补齐的地方。</p>
+          </header>
+
+          <div class="capability-grid">
+            <section class="cap-card">
+              <div class="cap-head">
+                <span class="cap-num">01</span>
+                <h3>用 AI 和 3D 工具辅助前期预演</h3>
+              </div>
+              <ul>
+                <li><strong>少靠想象沟通</strong>：做这份作业时我发现，只看平面图和静态渲染，很难提前判断中岛会不会挡视线、拐角走起来顺不顺。</li>
+                <li><strong>先做轻量推演</strong>：我会尝试把实拍、平面图、AI 道具还原和简单的 3D 低模串起来做可交互示意；虽然现在还不够精细，但在前期讨论摆位时能帮着更快看清问题、减少反复。</li>
+              </ul>
+            </section>
+
+            <section class="cap-card">
+              <div class="cap-head">
+                <span class="cap-num">02</span>
+                <h3>试着把“感觉”拆成可参考的规则</h3>
+              </div>
+              <ul>
+                <li><strong>从定性到具体</strong>：刚接触陈列时容易只说“这里有点挤”“那里太满”，但落地给门店执行，其实需要更明确的尺寸与数量参考。</li>
+                <li><strong>积累量化习惯</strong>：希望在工作中逐步记录中岛间距、坐姿试穿留白、单层货架出样数量和 DP 高度占比等细节，慢慢摸索适配不同店型与面积段的陈列规律。</li>
+              </ul>
+            </section>
+
+            <section class="cap-card">
+              <div class="cap-head">
+                <span class="cap-num">03</span>
+                <h3>站在顾客视角看，也多向店员请教</h3>
+              </div>
+              <ul>
+                <li><strong>保持新顾客视角</strong>：尽量记住自己第一次进店时的困惑——外底有什么区别、硬壳适合什么场景、常规款往哪走，把这些卡点变成简单的视觉提示。</li>
+                <li><strong>听取店员反馈</strong>：只顾好看很容易给一线增加负担。我想在探店时多问问店员高峰期理货累不累、取鞋补货顺不顺手、道具能不能帮他们更好地给顾客讲解。</li>
+              </ul>
+            </section>
+
+            <section class="cap-card">
+              <div class="cap-head">
+                <span class="cap-num">04</span>
+                <h3>现阶段我能先承接的基础工作</h3>
+              </div>
+              <ul>
+                <li><strong>巡店建档与快反</strong>：协助做门店实拍、动线记录和白底平面整理，把现场问题列清楚，并配合快速出几版道具摆位的三维示意。</li>
+                <li><strong>跟进试摆与复盘</strong>：在团队指导下配合门店做小范围道具试摆或局部导视调整，认真记录调整前后的停留和试穿反馈，边做边学。</li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="workflow-strip" aria-label="日常工作配合方式">
+            <span class="wf-step"><b>01</b> 探店记录与平面整理</span>
+            <span class="wf-arrow" aria-hidden="true">→</span>
+            <span class="wf-step"><b>02</b> AI / 3D 辅助前期预演</span>
+            <span class="wf-arrow" aria-hidden="true">→</span>
+            <span class="wf-step"><b>03</b> 结合顾客与店员反馈校对</span>
+            <span class="wf-arrow" aria-hidden="true">→</span>
+            <span class="wf-step"><b>04</b> 配合小范围试摆与复盘</span>
+          </div>
+
+          <button type="button" class="reading-next" data-jump-act="kailash">进入结束页 · 只为攀登 <span aria-hidden="true">↓</span></button>
+        </article>
+      </section>
+
+      <!-- 12. FINALE: MOUNT KAILASH (GPT NIGHT-SNOW FULL-BLEED VERSION) -->
+      <section class="act-layer act-kailash" data-act="kailash" aria-labelledby="kailash-heading">
+        <img class="kailash-bg-img" src="./brand/mount-kailash-gpt.jpg" alt="冈仁波齐雪山夜景" />
+        <div class="kailash-scrim" aria-hidden="true"></div>
+        <div class="kailash-caption">
+          <p class="kailash-kicker">MADE TO CLIMB</p>
+          <h2 id="kailash-heading" class="kailash-headline" tabindex="-1">只为攀登</h2>
+          <button type="button" class="kailash-return" data-jump-act="brand">重看演示 <span aria-hidden="true">↑</span></button>
+        </div>
+      </section>
+    </main>
+
+    <!-- IN-PAGE PHOTO & FLOORPLAN LIGHTBOX MODAL (EASY CLOSE / BACK WITHOUT LEAVING PAGE) -->
+    <div id="image-lightbox" class="image-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="关闭大图返回演示">× 返回演示</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+
+    <div id="pin-layer" class="pin-layer" role="group" aria-label="平面点位"></div>
+
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" class="cursor-ring" aria-hidden="true">
+      <span id="cursor-label" class="cursor-label"></span>
+    </div>
+
+  </body>
+</html>
