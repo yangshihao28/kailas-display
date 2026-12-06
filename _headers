@@ -13,6 +13,10 @@
   Content-Type: model/gltf-binary
   Cache-Control: public, max-age=2592000
 
+/audio/*.mp3
+  Content-Type: audio/mpeg
+  Cache-Control: public, max-age=2592000
+
 /props/*
   Cache-Control: public, max-age=2592000
 
