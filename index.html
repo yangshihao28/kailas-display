@@ -9,9 +9,9 @@
     <meta name="theme-color" content="#05070b" />
     <link rel="preload" as="image" href="./brand/kailas-emblem-white.svg" />
     <link rel="preload" as="image" href="./brand/kailas-logo-white.png" />
-    <script type="module" crossorigin src="./assets/index-DqLvbXVv.js"></script>
+    <script type="module" crossorigin src="./assets/index-CYZTDrXO.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-C2frHgjV.js">
-    <link rel="stylesheet" crossorigin href="./assets/style-jPyshT3g.css">
+    <link rel="stylesheet" crossorigin href="./assets/style-DajOos-Z.css">
   </head>
   <body>
     <!-- Minimal Preloader -->
@@ -28,6 +28,11 @@
     <canvas id="webgl-canvas"></canvas>
     <div class="vignette" aria-hidden="true"></div>
 
+    <!-- Mobile Top Reading/Walkthrough Hairline Progress -->
+    <div class="mobile-top-progress-track" aria-hidden="true">
+      <div id="mobile-top-progress" class="mobile-top-progress-fill"></div>
+    </div>
+
     <!-- Clean Minimal Top HUD -->
     <header class="top-hud">
       <button type="button" class="brand-home" data-jump-act="brand" data-magnetic="0.18" data-cursor="TOP">
@@ -35,6 +40,14 @@
         <img src="./brand/kailas-logo-white.png" alt="KAILAS" class="hud-logo" />
         <span id="hud-act-code" class="hud-act-code">陈列思考提案</span>
       </button>
+      <div class="mobile-hud-actions" aria-label="手机端章节快捷导航">
+        <button type="button" id="mobile-prev-btn" class="mobile-step-arrow" aria-label="上一节">‹</button>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-pill" aria-expanded="false" aria-controls="mobile-drawer">
+          <span id="mobile-step-count">01/15</span>
+          <span class="mobile-menu-label">目录</span>
+        </button>
+        <button type="button" id="mobile-next-btn" class="mobile-step-arrow" aria-label="下一节">›</button>
+      </div>
     </header>
 
     <nav class="act-rail" aria-label="提案章节">
@@ -66,13 +79,14 @@
             <img src="./brand/kailas-emblem-white.svg" alt="" class="hero-brand-emblem" />
             <img src="./brand/kailas-logo-white.png" alt="KAILAS" class="hero-brand-logo" />
           </div>
-          <h1 class="study-title" tabindex="-1">凯乐石门店陈列调研与思考</h1>
+          <h1 class="study-title" tabindex="-1">凯乐石门店陈列<span class="mobile-br"></span>调研与思考</h1>
           <p class="study-intro">做了一次实地探店与空间复盘，围绕当下值得做什么、为什么做、怎么做以及我能参与哪一部分，整理了这份初步想法。</p>
         </div>
-        <div class="scroll-prompt">
+        <button type="button" class="scroll-prompt" data-jump-act="walk-entrance" aria-label="开始门店漫游">
           <span class="scroll-bar-anim"></span>
-          <span>向下滚动</span>
-        </div>
+          <span class="prompt-desktop">向下滚动</span>
+          <span class="prompt-mobile">上滑或轻触开始探店</span>
+        </button>
       </section>
 
       <!-- 02–06. FIVE SEGMENTED WALKTHROUGH STOPS (BEFORE ANY READING CARD) -->
@@ -111,11 +125,11 @@
         <div class="swipe-dock walkthrough-dock-card">
           <p id="walkthrough-note" class="scene-note">实地探店空间复盘：左侧 FUGA、中口与斜切口 KAILAS 全部无门开放。</p>
           <div class="walk-steps" role="group" aria-label="门店漫游分段点位">
-            <button type="button" class="walk-step-btn is-active" data-walk-stop="walk-entrance" aria-pressed="true">01 宏观入口</button>
-            <button type="button" class="walk-step-btn" data-walk-stop="walk-griplab" aria-pressed="false">02 GRIP LAB</button>
-            <button type="button" class="walk-step-btn" data-walk-stop="walk-gear" aria-pressed="false">03 装备展示</button>
-            <button type="button" class="walk-step-btn" data-walk-stop="walk-middp" aria-pressed="false">04 中场 DP</button>
-            <button type="button" class="walk-step-btn" data-walk-stop="walk-rear" aria-pressed="false">05 后场</button>
+            <button type="button" class="walk-step-btn is-active" data-walk-stop="walk-entrance" aria-pressed="true"><span class="ws-full">01 宏观入口</span><span class="ws-short">01 入口</span></button>
+            <button type="button" class="walk-step-btn" data-walk-stop="walk-griplab" aria-pressed="false"><span class="ws-full">02 GRIP LAB</span><span class="ws-short">02 鞋墙</span></button>
+            <button type="button" class="walk-step-btn" data-walk-stop="walk-gear" aria-pressed="false"><span class="ws-full">03 装备展示</span><span class="ws-short">03 装备</span></button>
+            <button type="button" class="walk-step-btn" data-walk-stop="walk-middp" aria-pressed="false"><span class="ws-full">04 中场 DP</span><span class="ws-short">04 蓝冰</span></button>
+            <button type="button" class="walk-step-btn" data-walk-stop="walk-rear" aria-pressed="false"><span class="ws-full">05 后场</span><span class="ws-short">05 后场</span></button>
           </div>
           <div class="walk-scrubber-row">
             <input
@@ -151,6 +165,7 @@
           </dl>
           <details class="research-reference reading-source" open>
             <summary>查看调研样本店平面图（白底黑字）与实拍</summary>
+            <p class="mobile-swipe-hint">← 左右滑动看全部实拍 · 点击大图 →</p>
             <div class="photo-strip">
               <a class="photo-card is-plan" href="./research/grand-gateway/cad-floorplan.png" target="_blank" rel="noopener noreferrer">
                 <img src="./research/grand-gateway/cad-floorplan.png" loading="lazy" alt="调研样本门店白底黑字平面示意图" />
@@ -201,6 +216,7 @@
             <p class="micro-kicker">02 · 怎么做（空间与动线）</p>
             <h2 id="how-flow-heading" tabindex="-1">顺着前、中、后三区节奏，<br />把拐点视线接上</h2>
           </header>
+          <p class="mobile-swipe-hint">← 左右滑动查看前 / 中 / 后三区 →</p>
           <div class="zone-review-cards">
             <div class="zone-card">
               <a href="./research/grand-gateway/front-griplab.jpg" target="_blank" rel="noopener noreferrer">
@@ -397,6 +413,57 @@
         </div>
       </section>
     </main>
+
+    <!-- DEDICATED PORTRAIT MOBILE CHAPTER DRAWER (HIDDEN ON DESKTOP) -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden role="dialog" aria-modal="true" aria-label="章节目录">
+      <div class="mobile-drawer-backdrop" data-close-drawer></div>
+      <div class="mobile-drawer-sheet">
+        <div class="mobile-drawer-head">
+          <div>
+            <p class="mobile-drawer-kicker">KAILAS · 导航目录</p>
+            <h3 class="mobile-drawer-title">快速跳转至任意章节</h3>
+          </div>
+          <button type="button" id="mobile-drawer-close" class="mobile-drawer-close" aria-label="关闭目录">× 关闭</button>
+        </div>
+        <div class="mobile-drawer-groups">
+          <div class="mobile-drawer-group">
+            <p class="mobile-drawer-group-label">开场与门店漫游</p>
+            <div class="mobile-drawer-grid">
+              <button type="button" class="mobile-nav-item is-active" data-drawer-act="brand"><span>00</span>开场首页</button>
+              <button type="button" class="mobile-nav-item" data-drawer-act="walk-entrance"><span>01</span>宏观入口</button>
+              <button type="button" class="mobile-nav-item" data-drawer-act="walk-griplab"><span>02</span>GRIP LAB</button>
+              <button type="button" class="mobile-nav-item" data-drawer-act="walk-gear"><span>03</span>装备展示</button>
+              <button type="button" class="mobile-nav-item" data-drawer-act="walk-middp"><span>04</span>中场 DP</button>
+              <button type="button" class="mobile-nav-item" data-drawer-act="walk-rear"><span>05</span>后场</button>
+            </div>
+          </div>
+          <div class="mobile-drawer-group">
+            <p class="mobile-drawer-group-label">核心思考与平面</p>
+            <div class="mobile-drawer-grid">
+              <button type="button" class="mobile-nav-item is-reading" data-drawer-act="what-why"><span>Q1-2</span>做什么 · 为什么</button>
+              <button type="button" class="mobile-nav-item" data-drawer-act="topdown"><span>平面</span>逛店动线俯视</button>
+              <button type="button" class="mobile-nav-item is-reading" data-drawer-act="how-flow"><span>Q3-A</span>怎么做 · 动线分区</button>
+            </div>
+          </div>
+          <div class="mobile-drawer-group">
+            <p class="mobile-drawer-group-label">三维实景对比与 DP</p>
+            <div class="mobile-drawer-grid">
+              <button type="button" class="mobile-nav-item" data-drawer-act="zones"><span>三区</span>前中后三维视角</button>
+              <button type="button" class="mobile-nav-item" data-drawer-act="compare"><span>对比</span>前场双中岛方案</button>
+              <button type="button" class="mobile-nav-item" data-drawer-act="dp"><span>DP</span>前中后关键点位</button>
+              <button type="button" class="mobile-nav-item is-reading" data-drawer-act="dp-review"><span>Q3-B</span>怎么做 · DP 引导</button>
+            </div>
+          </div>
+          <div class="mobile-drawer-group">
+            <p class="mobile-drawer-group-label">个人参与与尾页</p>
+            <div class="mobile-drawer-grid">
+              <button type="button" class="mobile-nav-item is-reading" data-drawer-act="closing"><span>Q4</span>我能参与什么</button>
+              <button type="button" class="mobile-nav-item" data-drawer-act="kailash"><span>尾页</span>冈仁波齐 · 只为攀登</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- IN-PAGE PHOTO & FLOORPLAN LIGHTBOX MODAL (EASY CLOSE / BACK WITHOUT LEAVING PAGE) -->
     <div id="image-lightbox" class="image-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
